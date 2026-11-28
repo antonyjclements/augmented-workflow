@@ -415,11 +415,13 @@ assert_file "$aw_init_skills/.augmented-workflow-skills"
 assert_file "$aw_init_skills/.augmented-workflow-skills.json"
 assert_file "$aw_init_skills/aw-spec/SKILL.md"
 assert_file "$aw_init_skills/aw-ship/SKILL.md"
+assert_file "$aw_init_skills/aw-manage/SKILL.md"
+assert_file "$aw_init_skills/aw-manage/agents/openai.yaml"
 assert_not_path "$aw_init_skills/aw-brainstorm"
 assert_not_path "$aw_init_skills/aw-create-spec"
 assert_not_path "$aw_init_skills/aw-commit"
 assert_not_path "$aw_init_skills/aw-commit-push-pr"
-assert_equal "$(wc -l < "$aw_init_skills/.augmented-workflow-skills" | tr -d '[:space:]')" "20" "managed consolidated bundled skills"
+assert_equal "$(wc -l < "$aw_init_skills/.augmented-workflow-skills" | tr -d '[:space:]')" "22" "managed bundled skills including opt-in aw-manage"
 assert_symlink "$HOME/.claude/skills"
 assert_symlink "$HOME/.codeium/skills"
 assert_symlink "$HOME/.windsurf/skills"
@@ -1605,6 +1607,49 @@ mkdir -p "$tmp_root/archive-extra"
 printf '%s\n' 'prepared remote source' > "$tmp_root/archive-extra/cli-source-sentinel"
 tar -czf "$remote_archive" -C "$repo_root" . -C "$tmp_root/archive-extra" cli-source-sentinel
 export AW_CLI_EXPECT_REMOTE="$repo_root"
+
+# Source discovery must reject nested skills decoys and ambiguous release roots
+# before writing a target. Bare source archives above and wrapped releases below
+# exercise the supported layouts.
+discovery_fixture="$tmp_root/source-discovery"
+mkdir -p "$discovery_fixture/test/skills" "$discovery_fixture/.worktrees/decoy/skills"
+cp "$repo_root/aw-version.txt" "$discovery_fixture/test/aw-version.txt"
+tar -czf "$tmp_root/decoy-source.tar.gz" -C "$discovery_fixture" .
+if "$repo_root/skills/aw-init/scripts/install.sh" --source-url "$tmp_root/decoy-source.tar.gz" \
+  --repo "$tmp_root/discovery-rejected-target" --skip-skills --skip-skill-links \
+  > "$tmp_root/discovery-decoy.log" 2>&1; then
+  echo "nested skills decoys should not be accepted as a source root" >&2
+  exit 1
+fi
+assert_contains "$tmp_root/discovery-decoy.log" "did not contain an installer source root"
+if [ -e "$tmp_root/discovery-rejected-target" ]; then
+  echo "invalid source mutated the target" >&2
+  exit 1
+fi
+for release in first second; do
+  mkdir -p "$discovery_fixture/$release/skills/aw-init/scripts" "$discovery_fixture/$release/skills/aw-init/artifacts"
+  cp "$repo_root/aw-version.txt" "$discovery_fixture/$release/aw-version.txt"
+  cp "$repo_root/skills/aw-init/scripts/install.sh" "$discovery_fixture/$release/skills/aw-init/scripts/install.sh"
+done
+tar -czf "$tmp_root/ambiguous-source.tar.gz" -C "$discovery_fixture" .
+if "$repo_root/skills/aw-init/scripts/install.sh" --source-url "$tmp_root/ambiguous-source.tar.gz" \
+  --repo "$tmp_root/discovery-rejected-target" --skip-skills --skip-skill-links \
+  > "$tmp_root/discovery-ambiguous.log" 2>&1; then
+  echo "multiple source roots should require an unambiguous archive" >&2
+  exit 1
+fi
+assert_contains "$tmp_root/discovery-ambiguous.log" "multiple installer source roots"
+if [ -e "$tmp_root/discovery-rejected-target" ]; then
+  echo "ambiguous source mutated the target" >&2
+  exit 1
+fi
+mkdir -p "$tmp_root/wrapped-source/release"
+tar -xzf "$remote_archive" -C "$tmp_root/wrapped-source/release"
+tar -czf "$tmp_root/wrapped-source.tar.gz" -C "$tmp_root/wrapped-source" release
+"$repo_root/skills/aw-init/scripts/install.sh" --source-url "$tmp_root/wrapped-source.tar.gz" \
+  --repo "$tmp_root/wrapped-source-target" --skip-skills --skip-skill-links \
+  > "$tmp_root/discovery-wrapped.log" 2>&1
+assert_repo_install "$tmp_root/wrapped-source-target"
 
 bundled_skills="$tmp_root/bundled-skills"
 bundled_target="$tmp_root/bundled-target"

@@ -87,6 +87,7 @@ Use this when determining which skill to recommend:
 | Explicit plan request, or spec exists and needs a plan | `aw-plan` |
 | Plan exists, need tickets | `aw-create-tickets` |
 | Ticket or concrete task ready | `aw-work` |
+| Explicitly requested batch/queue coordination | `aw-manage queue <name>` or explicit IDs/links; preview and approve the concrete batch before dispatch; ordinary one-ticket work stays `aw-work` |
 | Need to review code before PR | `aw-review` |
 | Local-only commit requested | `aw-ship local-commit` |
 | Need to ship (commit + push + PR) | `aw-ship full-pr` |

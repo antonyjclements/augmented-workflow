@@ -33,3 +33,6 @@ node_modules/
 
 # Explicit local task evidence (not a transcript or a knowledge store)
 /.aw/runs/
+
+# Private Jira/Linear queue selectors for aw-manage
+/.aw-manager.yml

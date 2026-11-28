@@ -32,6 +32,48 @@ and require an explicit handoff between worktrees. Closure asks for acceptance
 and a separate keep/export/remove choice; completion alone retains the file.
 See [local workstream guidance](docs/workflow/README.md#local-workstream-progress).
 
+For an explicitly requested batch, use `aw-manage queue <name>` with Jira/Linear
+filters in an ignored, untracked root `.aw-manager.yml`, or pass ticket IDs/links.
+Resume an approved snapshot with `aw-manage <workstream-id-or-path>`.
+It previews dependencies, allowed actions and evidence, then waits for approval
+before dispatching through `aw-work`. Dedicated read-only intake, one isolated
+writer per ticket and a fresh independent reviewer keep substantive work out of
+the lead session. The lead receives bounded summaries with local evidence pointers;
+it handles approval, scheduling and compact progress in the same local record.
+Serial fallback runs dedicated sessions sequentially. Without separate context
+capability, dispatch is blocked; a worktree alone does not isolate context. `aw-ready`
+indicates eligibility; it does not authorize work. No queue patch or Herdr is needed.
+The file supports named queues using Jira JQL/saved filter IDs or Linear filter
+fields/saved views. See the [schema and examples](skills/aw-manage/references/queues.md).
+Filter results become a named snapshot for approval; later matches are not
+automatically authorized. No user-specific filter file is installed or committed.
+See the [context and return contract](skills/aw-manage/references/contexts.md) for
+minimal handoffs, bounded intake pages and cumulative context checkpoints. These
+procedures and packet checks do not prove live host isolation or token savings.
+Approval freezes membership and exact permissions; there is no automatic refill,
+tracker write, integration or publication. Local commits and dependency
+materialization need explicit batch permission. Writers propose a candidate
+separately from their assigned base; fresh reviewers verify its checkout/object,
+ancestry, dirty state and evidence before reviewing that exact target. Ordinary
+one-ticket work still uses `aw-work`, with the existing workflow providers, test
+policy and gates. No new required workflow key or default is introduced.
+
+Load [the candidate skill](skills/aw-manage/SKILL.md) directly from this checkout
+until installed. A separate credential-free test fixture is available for rehearsal:
+
+```sh
+node test/skills/fixtures/manage-pilot.js preview
+# After synthetic replay approval, use the printed digest:
+node test/skills/fixtures/manage-pilot.js replay --approve-synthetic <digest>
+```
+
+The replay uses three harmless tasks in a temporary Git repository and retains
+its evidence. Agent roles and human decisions are scripted; it does not establish
+independent agent review or approve any real batch. See
+[rehearsal and comparison instructions](test/skills/manage-rehearsal.md).
+The local implementation and contract checks remain separate from a live tracker
+or dedicated-context runtime trial; see [current evidence and limitations](docs/features/supervised-batches/pilot-evidence.md).
+
 ## Presentations
 
 - [Overview deck](https://antonyjclements.github.io/augmented-workflow/) — the adoption story: the collaboration problems product teams already have, shared living memory, and the workflow that fixes both human↔agent and human↔human.
@@ -962,8 +1004,8 @@ spec writing nor planning authorizes publication.
 
 ## Included Skills
 
-The canonical bundle has 21 discoverable entrypoints after the separately authorized
-spec and shipping consolidations. The inventory below is a
+The canonical bundle has 22 entrypoints, including the opt-in supervised batch
+skill. The inventory below is a
 usage summary; `skills/*/SKILL.md` is authoritative.
 
 
@@ -975,6 +1017,7 @@ usage summary; `skills/*/SKILL.md` is authoritative.
 - `aw-review`: review code, docs, plans, and specs — routes by target: code diff → code review with P0-P3 findings; simplify/refactor → 3-agent simplification pass; doc/plan → document review; spec → spec drift check
 - `aw-create-tickets`: turn plans into configured Linear/Jira/custom implementation tickets
 - `aw-work`: implement plans, tickets, specs, or concrete requests
+- `aw-manage`: coordinate an approved batch through dedicated intake, aw-work writer and fresh reviewer contexts
 - `aw-debug`: investigate and fix bugs systematically
 - `aw-check-workflow-compliance`: check workflow routing, test policy, acceptance coverage, README expectations, and review gates on local changes before push and PR creation
 - `aw-ship`: local commits, full PR workflow, read-only description drafts, or explicitly authorized existing-PR text updates; each mode preserves its own permission boundary

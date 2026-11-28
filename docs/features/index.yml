@@ -1,4 +1,12 @@
 features:
+  - key: supervised-batches
+    title: Supervised Ticket Batches
+    spec: docs/features/supervised-batches/spec.md
+    status: active
+    tags:
+      - workflow
+      - coordination
+      - pilot
   - key: product-feedback
     title: Product Feedback Triage
     spec: docs/features/product-feedback/spec.md

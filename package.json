@@ -13,6 +13,7 @@
     "pin:check": "node .scripts/aw-gate.js pin check",
     "pin:run": "node .scripts/aw-gate.js pin run",
     "skills:test": "node test/skills/consolidation.spec.ts && node test/skills/run-evidence-contract.test.ts",
+    "manage:test": "node test/skills/manage-config.spec.ts && node test/skills/manage-context.spec.ts && node test/skills/manage.spec.ts",
     "installer:test": "python3 test/installer/skill-migration.test.py",
     "shipping:test": "node test/skills/shipping-contract.test.js && node test/skills/shipping-readonly.test.js"
   },
