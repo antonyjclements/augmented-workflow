@@ -1,8 +1,8 @@
 ---
 title: Theory-Building Site Narrative
-status: active
+status: archived
 created: 2026-09-06
-updated: 2026-09-08
+updated: 2026-11-28
 tags:
   - website
   - positioning
@@ -15,6 +15,8 @@ related_brainstorms:
 ---
 
 # Theory-Building Site Narrative
+
+The [Field Guide spec on the publishing branch](https://github.com/antonyjclements/augmented-workflow/blob/gh-pages/docs/features/field-guide/spec.md) owns current site behavior and acceptance checks. This document preserves the earlier narrative intent and standalone-page requirements.
 
 ## Intent
 
@@ -39,23 +41,11 @@ Source: https://pages.cs.wisc.edu/~remzi/Naur.pdf
 
 ## Current Behavior
 
-The `gh-pages` branch's `index.html` now leads with the continuity problem and
-the evidence that helps later contributors rebuild a working theory.
-`technical.html` explains the evidence model, renewal loop, deterministic
-integrity checks, and accountable agent participation. The pages use
-Augmented Workflow branding, reciprocal navigation, original-language Naur
-paraphrases with source links, and no fixed skill counts, legacy commands, or
-runtime-specific installation claims.
+The `gh-pages` branch publishes the searchable [Field Guide](https://antonyjclements.github.io/augmented-workflow/) at `index.html`. Its Start Here, Theory, Concepts, Skills and Essays articles have shareable `?page=<article-id>` URLs. The former standalone `technical.html` and `usage-guide.html` pages are retired; old `field-guide.html` links forward to the guide root.
 
-The overview connects shared understanding to what people should understand,
-accomplish, and feel. The technical page explains experience discovery within
-the renewal loop: interpret intent, suggest a disposable prototype, wait for
-agreement, gather a human reaction, and preserve useful learning. It distinguishes
-functional correctness from experiential fit and treats prototypes as disposable.
+The [theory chapter](https://antonyjclements.github.io/augmented-workflow/?page=theory-building), [evidence chapter](https://antonyjclements.github.io/augmented-workflow/?page=evidence), [verification chapter](https://antonyjclements.github.io/augmented-workflow/?page=proof-over-trust) and [experience-discovery chapter](https://antonyjclements.github.io/augmented-workflow/?page=experience-discovery) carry the narrative and mechanism explanations into the guide. The site retains the approved AW monogram, Wren illustrations and favicon, paper theme, and distinction between evidence and human judgment.
 
-The pages use the approved AW monogram in navigation, the full logo lockup on
-the overview page, and the supplied dark-gradient icon as the favicon. Their
-palette and system-sans typography follow `docs/brand/style-guide.md`.
+The flows, criteria, boundaries and open questions below record the earlier standalone-page design. Their stable TBS IDs preserve narrative history; current page structure and checks belong to the Field Guide spec linked above.
 
 ## Key Flows
 

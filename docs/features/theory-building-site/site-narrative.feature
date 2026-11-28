@@ -1,6 +1,9 @@
 Feature: Theory-building site narrative
 
-  Manual browser acceptance checks for the `gh-pages` implementation.
+  Historical manual browser checks for the earlier standalone-page implementation.
+  The technical and usage pages are retired. Current site behavior and checks are
+  defined by docs/features/field-guide/spec.md on the gh-pages publishing branch.
+  These TBS IDs are retained with the archived narrative spec as historical context.
 
 @spec:TBS-001
   Scenario: The overview leads with continuity

@@ -74,10 +74,10 @@ independent agent review or approve any real batch. See
 The local implementation and contract checks remain separate from a live tracker
 or dedicated-context runtime trial; see [current evidence and limitations](docs/features/supervised-batches/pilot-evidence.md).
 
-## Presentations
+## Field Guide
 
-- [Overview deck](https://antonyjclements.github.io/augmented-workflow/) — the adoption story: the collaboration problems product teams already have, shared living memory, and the workflow that fixes both human↔agent and human↔human.
-- [Technical deep dive](https://antonyjclements.github.io/augmented-workflow/technical.html) — how it works: artifacts as state machines, decisions as an event log, routing as dependency injection, and the determinism boundary.
+- [Field Guide](https://antonyjclements.github.io/augmented-workflow/) — installation, workflow choices, skills, and the theory behind preserving context between people and agents.
+- [Workflow concepts](https://antonyjclements.github.io/augmented-workflow/?page=concepts) — living specs, decisions, learnings, verification, and local workstreams.
 - [Brand style guide](docs/brand/style-guide.md) — marketing positioning, logo usage, color, typography, voice, and approved AW reference asset.
 
 ## Quick Start
