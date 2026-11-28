@@ -39,3 +39,16 @@
 {"ts":"2026-11-18T20:06:26.762Z","session_id":"4663803a-fdeb-425b-8c0d-07162dfc53af","skill":"aw-check-workflow-compliance","source":"skill","workflow_step":"check_workflow_compliance"}
 {"ts":"2026-11-18T20:06:26.890Z","session_id":"4663803a-fdeb-425b-8c0d-07162dfc53af","skill":"aw-synthesize-memory","source":"skill"}
 {"ts":"2026-11-18T20:06:47.452Z","session_id":"4663803a-fdeb-425b-8c0d-07162dfc53af","skill":"aw-ship","source":"skill","schema_version":2,"event":"stage","mode":"full-pr","invocation_id":"8A0D0319-11B5-497C-8FFF-B9A8D2AD2947","workflow_step":"commit"}
+{"ts":"2026-11-28T21:01:00.229Z","session_id":"f2d6ebe4-f3ca-469c-9a96-7737843a75c3","skill":"aw-ship","source":"skill","schema_version":2,"event":"invocation","mode":"full-pr","invocation_id":"4223146c-312a-4b0b-a3f8-1bc84bf4796d","workflow_step":"commit_push_pr"}
+{"ts":"2026-11-28T21:01:00.249Z","session_id":"f2d6ebe4-f3ca-469c-9a96-7737843a75c3","skill":"aw-ship","source":"skill","schema_version":2,"event":"stage","mode":"full-pr","invocation_id":"4223146c-312a-4b0b-a3f8-1bc84bf4796d","workflow_step":"commit_push_pr"}
+{"ts":"2026-11-28T21:02:52.454Z","session_id":"f2d6ebe4-f3ca-469c-9a96-7737843a75c3","skill":"aw-synthesize-memory","source":"skill"}
+{"ts":"2026-11-28T21:04:17.934Z","session_id":"f2d6ebe4-f3ca-469c-9a96-7737843a75c3","skill":"aw-ship","source":"skill","schema_version":2,"event":"stage","mode":"full-pr","invocation_id":"4223146c-312a-4b0b-a3f8-1bc84bf4796d","workflow_step":"commit"}
+{"ts":"2026-11-15T02:20:53.432Z","session_id":"92f5fddc-916b-42c0-a3c1-1cea65dd6169","skill":"aw-research","source":"skill"}
+{"ts":"2026-11-16T02:04:52.744Z","session_id":"97d847ae-b2d9-45ee-adb7-f672be4b7e3a","skill":"aw-work","source":"skill","workflow_step":"work"}
+{"ts":"2026-11-27T20:02:43.578Z","session_id":"ac5f3d4e-20e6-4405-b4fe-14d66bd0076d","skill":"aw-work","source":"skill","workflow_step":"work"}
+{"ts":"2026-11-27T20:02:43.598Z","session_id":"ac5f3d4e-20e6-4405-b4fe-14d66bd0076d","skill":"aw-plan","source":"skill","workflow_step":"plan"}
+{"ts":"2026-11-27T20:07:01.231Z","session_id":"ac5f3d4e-20e6-4405-b4fe-14d66bd0076d","skill":"aw-review","source":"skill","workflow_step":"review"}
+{"ts":"2026-11-27T20:07:01.252Z","session_id":"ac5f3d4e-20e6-4405-b4fe-14d66bd0076d","skill":"aw-check-workflow-compliance","source":"skill","workflow_step":"check_workflow_compliance"}
+{"ts":"2026-11-27T20:07:01.278Z","session_id":"ac5f3d4e-20e6-4405-b4fe-14d66bd0076d","skill":"aw-spec","source":"skill","schema_version":2,"event":"invocation","mode":"direct","invocation_id":"supervised-batches-b4f18a","workflow_step":"create_spec"}
+{"ts":"2026-11-27T20:07:01.299Z","session_id":"ac5f3d4e-20e6-4405-b4fe-14d66bd0076d","skill":"aw-spec","source":"skill","schema_version":2,"event":"stage","mode":"direct","invocation_id":"supervised-batches-b4f18a","workflow_step":"create_spec"}
+{"ts":"2026-11-28T21:09:27.911Z","session_id":"f2d6ebe4-f3ca-469c-9a96-7737843a75c3","skill":"aw-ship","source":"skill","schema_version":2,"event":"stage","mode":"full-pr","invocation_id":"4223146c-312a-4b0b-a3f8-1bc84bf4796d","workflow_step":"commit"}
