@@ -22,3 +22,5 @@
 {"ts":"2026-11-28T15:11:56.683Z","event":"check_workflow_compliance","detail":null,"source":"aw-gate"}
 {"ts":"2026-11-28T20:43:20.683Z","event":"review","detail":"fresh dedicated documentation consistency review; scoped uncommitted snapshot","source":"aw-gate"}
 {"ts":"2026-11-28T20:43:20.740Z","event":"check_workflow_compliance","detail":null,"source":"aw-gate"}
+{"ts":"2026-11-28T21:21:13.655Z","event":"review","detail":null,"source":"aw-gate"}
+{"ts":"2026-11-28T21:21:13.712Z","event":"check_workflow_compliance","detail":null,"source":"aw-gate"}
