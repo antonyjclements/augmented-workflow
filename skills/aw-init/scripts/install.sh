@@ -164,14 +164,26 @@ fetch_remote_source() {
 
   tar -xzf "$archive" -C "$extract_dir"
 
-  local candidate
-  candidate="$(find "$extract_dir" -maxdepth 3 -type d -name skills -print -quit)"
-  if [ -z "$candidate" ]; then
-    echo "remote source did not contain a skills directory: $url" >&2
+  local candidate source_root=""
+  # Archives are either rooted directly or wrapped in one release directory.
+  # Nested test/skills and worktrees are not installer source roots.
+  for candidate in "$extract_dir" "$extract_dir"/*; do
+    if [ -f "$candidate/aw-version.txt" ] &&
+       [ -f "$candidate/skills/aw-init/scripts/install.sh" ] &&
+       [ -d "$candidate/skills/aw-init/artifacts" ]; then
+      if [ -n "$source_root" ]; then
+        echo "remote source contained multiple installer source roots: $url" >&2
+        exit 1
+      fi
+      source_root="$candidate"
+    fi
+  done
+  if [ -z "$source_root" ]; then
+    echo "remote source did not contain an installer source root: $url" >&2
     exit 1
   fi
 
-  source_dir="$(cd "$(dirname "$candidate")" && pwd)"
+  source_dir="$(cd "$source_root" && pwd)"
   skill_dir="$source_dir/skills/aw-init"
   artifact_dir="$skill_dir/artifacts"
   echo "remote source: $url -> $source_dir"

@@ -31,6 +31,30 @@ and separately keep/export/remove; silence or completion alone keeps the file.
 Use `aw-capture` for durable knowledge and explicit `aw-refresh cleanup` for
 approved removal of an exact progress file.
 
+### Supervise an explicitly requested ticket batch
+
+Use `aw-manage queue <name>` for a named Jira/Linear selector, pass explicit ticket
+IDs/links without queue config, or resume with `aw-manage <workstream-id-or-path>`.
+Ordinary one-ticket work remains `aw-work`; this opt-in path adds no workflow key.
+Read the installed `aw-manage` skill and its `references/queues.md` and
+`references/contexts.md` for the schema and host/return contract.
+
+Dedicated read-only intake previews concrete membership, dependencies, ownership,
+permissions and evidence, then waits for approval before any writer dispatch or
+checkout mutation. The optional ignored, untracked `.aw-manager.yml` stores only
+selectors and limits. Queue membership and `aw-ready` never authorize execution;
+no automatic refill, tracker writes, shipping or integration follow approval.
+
+The lead handles coordination and one aw-work progress record. Use one dedicated
+writer per ticket and a fresh read-only reviewer for each exact candidate, with
+minimal handoffs and bounded returns. Review verifies the proposed candidate's
+checkout/object, ancestry, dirty state and evidence. Serial fallback runs separate
+sessions sequentially; without host context isolation, pause dispatch. Worktrees
+alone are insufficient. Full sources, logs and diffs stay in local evidence;
+packet checks do not establish isolation, injection resistance or token savings.
+The synthetic rehearsal belongs to source-checkout test tooling, not a public
+skill mode or real-batch approval. Keep active progress out of memory/synthesis.
+
 ### Bug fix
 
 ```
@@ -162,6 +186,7 @@ The full chain pays off here because context loss and cross-session continuity b
 | Author e2e tests during implementation | set `e2e.enabled: true` and point `workflow.auxiliary.e2e_tests.skill` at your framework's skill |
 | Keep AI sessions continuous | `aw-capture session` at session end; `aw-synthesize-memory` monthly |
 | Structured feature development | brainstorm → spec → work → review → PR |
+| Supervise an explicitly requested ticket batch | `aw-manage` → concrete preview → approval → dedicated aw-work writers and fresh reviewers |
 | Team onboarding / cross-session wiki | `aw-synthesize-memory` → `docs/context/wiki.md` |
 | Full workflow compliance | add `aw-check-workflow-compliance` + `aw-request-human-review` |
 

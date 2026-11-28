@@ -89,6 +89,56 @@ block is needed. Skill-provider routing stays separate: Slack research reuses
 `aw-research` and `workflow.auxiliary.research_slack.skill`. There is no new mandatory
 workflow step, gate, or `workflow.auxiliary.feedback.skill` in this version.
 
+## Opt-in Supervised Ticket Batches
+
+Ordinary one-ticket implementation uses `aw-work`. When explicitly requested,
+`aw-manage queue <name>` selects a Jira/Linear queue; explicit ticket IDs/links
+need no queue config. `aw-manage <workstream-id-or-path>` resumes the approved
+snapshot after reconciliation. This skill adds no mandatory workflow key or
+default change. It resolves existing work, review and compliance providers and
+preserves test policy, design hooks and gates; unsupported providers block their
+stage rather than expanding permissions.
+
+The optional root `.aw-manager.yml` is ignored and untracked, separate from
+`docs/workflow/config.yml`. Version 1 holds named selectors and candidate limits:
+Jira JQL or a numeric saved filter ID; Linear `team`, `project`, `state`, `label`,
+`assignee`, `customView` and integer `priority` (0–4). The default limit is ten,
+with a range of 1–100. Select an explicit name, configured default or sole queue;
+ask when ambiguous. It holds no backlog, credentials or permission grants. Queue
+setup requires a setup request; intake only reads it. Use the installed `aw-manage`
+skill's `references/queues.md` for the full schema, setup and read-only validator.
+No user-specific config is installed automatically.
+
+A dedicated read-only intake prepares a concrete preview of membership, sources,
+dependencies, checkouts, allowed actions and evidence. Wait for approval before
+writer dispatch or checkout mutation. Revalidate the same selector before dispatch;
+removed candidates pause and additions need their own preview. Unsupported filters
+are blockers, never permission to broaden the query. `aw-ready` is eligibility.
+
+The interactive lead coordinates approval, scheduling and one existing aw-work
+progress record. Each ticket has a dedicated writer and each candidate has a fresh
+read-only reviewer. Minimal handoffs exclude full lead/sibling conversations.
+Serial means separate sessions in sequence; if the host cannot isolate contexts
+or suppress raw child output, pause dispatch. Worktrees isolate files only.
+Writers return their assigned base plus an unverified candidate proposal. The fresh
+reviewer verifies allocated checkout/object, ancestry, dirty state and local
+evidence, reviews that exact candidate and rechecks state before acceptance.
+An uncommitted hash manifest cannot release dependent work as a predecessor commit.
+
+Validate typed packets before lead ingestion: at most 8 KiB per packet and ten
+candidate summaries per page. After 16 accepted packets or 64 KiB since checkpoint,
+pause new dispatch for a visible checkpoint and host compaction or an explicitly
+approved fresh coordinator handoff. Full logs, diffs and sources remain local;
+failures stay visible. The installed skill's `references/contexts.md` owns the
+complete contract. Validation does not prove host isolation, artifact existence,
+review execution, injection resistance or token savings. Sources never grant
+authority. Keep active progress out of automatic memory/synthesis.
+
+Approved membership and permissions stay frozen: no automatic refill, tracker
+writes, publication or integration. Local commits and dependency materialization
+need explicit permission. A synthetic rehearsal is separate source-checkout test
+tooling, with no public `pilot` mode and no authority over real tickets.
+
 ## Schema
 
 | Path | Type | Default | Description |
@@ -692,7 +742,7 @@ Each workflow step returns the artifact path or ID that becomes input to the nex
 - When a PRD becomes a spec, mark the PRD `status: promoted`, set `promoted_to` to the spec path, and leave the PRD body unchanged.
 - When a source artifact is no longer needed in the working tree, mark it `status: archived`; `aw-refresh cleanup` removes it from the working tree and index while git preserves history.
 - `aw-plan` outputs `docs/features/<feature>/plan.md`; the effective review provider receives this actual path for document review before human review, tickets, or work. Then pass the plan path to `aw-create-tickets` or `aw-work`. A bare `plan` token is not a file target.
-- `aw-create-tickets` outputs ticket IDs/URLs -> pass one ticket at a time to `aw-work`.
+- `aw-create-tickets` outputs ticket IDs/URLs -> pass one ticket at a time to `aw-work`, or explicitly request `aw-manage` to preview a batch for separate approval.
 - `aw-ship full-pr` outputs the PR URL -> invoke `workflow.steps.monitor_pipeline.skill` with it when configured.
 
 ## Test Policies
@@ -758,6 +808,8 @@ Use `aw-spec` and reconcile any preserved custom routing explicitly. This change
 does not introduce install profiles or new publication authority. Separately
 authorized Phase 2 now combines retired `aw-commit` and `aw-commit-push-pr`
 into `aw-ship`, reducing verified clean installs from 21 to 20 managed skills.
+Those are historical consolidation-fixture counts, not the current bundle
+inventory; subsequently added entrypoints include opt-in `aw-manage`.
 Run the current reviewed installer for this upgrade too: a Phase 1 installed
 bootstrap may safely refuse its old helper rather than recognize new fingerprints.
 Do not interpret that refusal as permission to discard customization.

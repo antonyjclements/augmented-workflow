@@ -14,6 +14,12 @@ version has no entry here.
 
 ### Added
 
+- Opt-in `aw-manage` batch coordination for named Jira/Linear selectors, explicit
+  tickets and existing workstreams: concrete approval, dedicated intake/writer/
+  reviewer contexts, bounded evidence returns and existing aw-work continuity.
+  Ordinary one-ticket work remains `aw-work`. A separate synthetic test rehearsal
+  does not authorize real tickets or establish live host isolation.
+
 - Explicit local task evidence through `aw-capture run start/finish`, with stable
   run IDs, source-linked corrections and reported checks. Manually invoke
   `aw-synthesize-memory review-runs` for recurring observations and bounded
@@ -21,6 +27,9 @@ version has no entry here.
   or automatic promotion is enabled.
 
 ### Fixed
+
+- Select the actual installer root in bare or wrapped source archives, ignoring
+  nested test/worktree skills directories and rejecting ambiguous release roots.
 
 - Validate indexed documentation paths with trailing YAML comments correctly:
   missing quoted paths fail, and valid paths containing a literal `#` pass.
