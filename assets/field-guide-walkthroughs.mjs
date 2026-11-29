@@ -1,4 +1,5 @@
 import { guideLink, skill, sourceLink, steps } from './field-guide-concepts.mjs';
+import { skillReferences } from './field-guide-skills.mjs';
 
 const experience = 'docs/features/experience-discovery/';
 const progress = 'docs/features/progress-tracking/';
@@ -7,6 +8,18 @@ const gateLearning = 'docs/learnings/2026-07-14-record-every-configured-gate.md'
 const reviewLearning = 'docs/learnings/2026-07-27-review-the-diff-before-stamping-the-gate.md';
 
 const examples = {
+  'aw-manage': [
+    'Approve a bounded batch before work starts',
+    'Suppose you want two related tracker tickets coordinated as a batch. Invoke <code>aw-manage</code> with explicit ticket IDs or links, or <code>aw-manage queue ready</code> for a configured queue. This illustrative example grants no permission to dispatch a real batch.',
+    [
+      ['Check the intake boundary', 'Dedicated read-only intake reads tickets, linked intent and repo policy. Named Jira JQL or saved filters and Linear filters or saved views live in an ignored, untracked root <code>.aw-manager.yml</code>. Explicit IDs need no queue file. Preserve the selector exactly; unsupported filters block that queue. <code>max_tickets</code> bounds retrieved candidates; the approved writer limit controls concurrency. A ready label only indicates eligibility.'],
+      ['Approve the named snapshot', 'Inspect the selected tickets, source versions, base revision, dirty paths, acceptance checks, dependencies, proposed checkouts, writer limit and exact allowed actions. Wait for human approval before any writer dispatch or checkout mutation. Newly matching tickets and changed scope need their own preview.'],
+      ['Keep execution and review separate', 'Each ticket gets one dedicated aw-work writer context. A fresh independent read-only reviewer verifies the exact candidate, its base, ancestry, dirty state and checks. Accept current predecessor evidence before starting descendants; local commits and dependency materialization require explicit batch permission.'],
+      ['Return compact evidence', 'The interactive lead handles approval, scheduling and bounded progress packets with local evidence pointers. Intake returns at most ten candidate summaries per packet, each packet is at most 8 KiB, and cumulative checkpoints apply after 16 accepted packets or 64 KiB. Detailed sources, diffs, logs and transcripts stay in dedicated contexts. Serial fallback uses those separate sessions one at a time. If the host cannot provide fresh minimal contexts without inherited conversations, dispatch is blocked; a worktree alone does not isolate context.'],
+    ],
+    'Keep stable unit IDs, implementation and verification outcomes, human notes and next actions in the same local workstream. Resume its approved snapshot with <code>aw-manage &lt;workstream-id-or-path&gt;</code>. Approval never refills the batch automatically or authorizes tracker writes, pushes, merges, releases, unattended launches, escalation or destructive cleanup. The procedure does not establish live host isolation, independent review quality or token savings. See ' + guideLink('workstreams', 'Workstreams') + ' for retention and handoff rules.',
+    'skills/aw-manage/SKILL.md',
+  ],
   'aw-init': [
     'Inspect what a new checkout needs',
     'You can use the bundled setup skill when working inside an agent. Start with a target checkout that already has a hand-written AGENTS.md. The decision is what AW needs to add and how the existing instructions should be preserved.',
@@ -232,8 +245,11 @@ const examples = {
 
 export function skillWalkthrough(id) {
   const [title, intro, actions, outcome, source] = examples[id];
+  const sourceAnchor = id === 'aw-manage'
+    ? `<a href="${skillReferences[id].source}">Source for this walkthrough</a>`
+    : sourceLink(source, 'Source for this walkthrough');
   return ['worked-example', title, `
     <p>${intro}</p>
     ${steps(actions)}
-    <p>${outcome} ${sourceLink(source, 'Source for this walkthrough')}.</p>`];
+    <p>${outcome} ${sourceAnchor}.</p>`];
 }

@@ -213,6 +213,10 @@ ticket: null
       ['close', 'Close with evidence and an explicit disposition', `
         <p>Prepare the verification summary, skipped checks, risks, and unfinished scope for acceptance. Closing the work and deciding what happens to the local file are separate choices. Keep it by default. Export or remove it only with the corresponding explicit authorization.</p>
         ${note('Watch the fold', 'A checkpoint is local continuity. A session log is input for memory synthesis. Keep active progress out of automatic synthesis and archived-artifact cleanup.')}`],
+      ['supervised-batches', 'Coordinate an explicitly approved batch', `
+        <p>Use ${skill('aw-manage')} only when the user requests batch coordination. It adds a frozen ticket snapshot, dependencies and exact permissions to the same local workstream. One lead preserves stable unit IDs and human notes while dedicated intake, writers and fresh reviewers return compact evidence.</p>
+        <p>Approval applies to that snapshot. Changed sources, scope or dependencies require a new preview for affected units. Descendants wait for accepted current predecessor evidence and an explicitly authorized immutable revision and materialization method. Ordinary single-ticket work remains with ${skill('aw-work')}.</p>
+        <p>A separate checkout provides file isolation. Dedicated fresh contexts provide the execution boundary; serial operation still needs them. See the ${guideLink('aw-manage#worked-example', 'batch walkthrough')} for queue selection, approval and review.</p>`],
     ],
     related: [['session-memory', 'Session memory'], ['plans', 'Plans'], ['workspaces', 'Workspaces'], ['aw-work', 'aw-work'], ['picking-up-where-the-last-agent-stopped', 'Picking up where the last agent stopped']],
   },

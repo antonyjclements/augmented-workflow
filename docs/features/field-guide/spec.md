@@ -55,6 +55,10 @@ Each bundled skill opens with a bounded example showing what to bring to the ski
 
 After 10 seconds of inactivity, animate a visible article-header Wren through the existing sprite cycle and return to its starting pose. The mascot's box and surrounding layout stay fixed. Use the guide's active color theme for the resting image and sprites. Interaction and theme changes restart the idle interval. Honor reduced motion and the shared footer preference.
 
+### AWFG-012 — Keep the reference aligned with workflow source
+
+The skill catalog covers the bundled skills at its pinned source revision, including the opt-in `aw-manage` coordinator. Its walkthrough explains private Jira/Linear queue selectors or explicit ticket IDs, frozen batch approval, dedicated intake and writer contexts, fresh independent review, dependency acceptance and separate-session serial fallback. State that unavailable context isolation blocks dispatch and that workflow instructions do not prove host isolation, review quality or token savings. Keep private configuration and local execution evidence out of the published site. Preserve the existing field-guide design and historical source references.
+
 ## Verification
 
 - AWFG-001: Open the guide at the site root. Follow every generated page and outline link and reload a deep link. Open an old guide URL with a query and fragment and confirm both reach the same article section. Verify the retired page URLs are absent and inspect desktop, tablet, and phone layouts.
@@ -68,3 +72,4 @@ After 10 seconds of inactivity, animate a visible article-header Wren through th
 - AWFG-009: Check the four tier cards and previous section URLs, record a tier in an isolated fixture, and inspect the theory illustration, evidence links, adoption cards, and sequential navigation at desktop and phone widths.
 - AWFG-010: Check that every skill begins with an example and retains its pinned procedure sections. Resolve links to guide sections and public source revisions. Follow a Start Here, Theory, and Skills handoff at desktop and phone widths.
 - AWFG-011: Wait through a full cycle in the browser, compare the mascot box before and during playback, then verify the theme change and reduced-motion behavior.
+- AWFG-012: Compare catalog membership and generated procedures with the pinned Git tree. Compare the batch walkthrough with `skills/aw-manage/SKILL.md` and its queue/context references. Run the existing article, section-link and presentation checks; inspect the scoped diff for private files and unsupported claims.

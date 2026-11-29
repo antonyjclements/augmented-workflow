@@ -28,6 +28,8 @@ Edit navigation and article metadata in `assets/field-guide-content.mjs`, Start 
 
 The guide serves a checked-in snapshot of each bundled `SKILL.md`. The generation script takes a Git ref and pins the source links to that commit. Regenerate the snapshot when the public skill source changes, then verify the catalog and update its groups if a skill was added or removed.
 
+The current snapshot follows main at `590ba90da206007019b4e508b03e284542ed9062`, including the opt-in `aw-manage` skill. This is a source revision, not a new release. Its guide example explains batch approval and dedicated contexts; private queue configuration and local evidence are never bundled into the site.
+
 ```sh
 guide_tools_dir=$(mktemp -d)
 npm install --prefix "$guide_tools_dir" markdown-it@14.1.1

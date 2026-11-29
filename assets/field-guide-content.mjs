@@ -198,6 +198,7 @@ const skillGroups = [
   ]],
   ['Make', [
     ['aw-work', 'Implement a request, spec, plan, or ticket through verification.', 'Use when there is enough intent to build. Follow the checkout’s test policy and keep checks tied to the work.'],
+    ['aw-manage', 'Supervise an explicitly approved ticket batch.', 'Use for opt-in coordination through dedicated intake, one aw-work writer per ticket, and fresh review. Ordinary one-ticket work stays with aw-work.'],
     ['aw-debug', 'Find the root cause of a bug or failing check and verify the fix.', 'Use when the cause is unclear or a failure needs to be reproduced.'],
     ['aw-pin-behavior', 'Establish a baseline for covered behavior before a change.', 'Use for rewrites and migrations where preservation of existing behavior matters.'],
     ['aw-create-worktree', 'Create an isolated Git checkout for a branch.', 'Use to keep active changes or a review separate from the current checkout.'],
