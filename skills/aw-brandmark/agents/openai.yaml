@@ -1,0 +1,4 @@
+interface:
+  display_name: "AW Brandmark"
+  short_description: "Develop brand marks from nouns to identity systems"
+  default_prompt: "Use $aw-brandmark to develop a brand mark from the brief, approved nouns and numbered sketches through selection and identity development."

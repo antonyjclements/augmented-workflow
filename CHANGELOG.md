@@ -14,6 +14,8 @@ version has no entry here.
 
 ### Added
 
+- Bundle `aw-brandmark` for logo and monogram exploration, identity-system
+  development and verified artwork delivery, including its reference guide.
 - Opt-in `aw-manage` batch coordination for named Jira/Linear selectors, explicit
   tickets and existing workstreams: concrete approval, dedicated intake/writer/
   reviewer contexts, bounded evidence returns and existing aw-work continuity.

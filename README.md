@@ -1006,7 +1006,7 @@ spec writing nor planning authorizes publication.
 
 ## Included Skills
 
-The canonical bundle has 22 entrypoints, including the opt-in supervised batch
+The canonical bundle has 23 entrypoints, including the opt-in supervised batch
 skill. The inventory below is a
 usage summary; `skills/*/SKILL.md` is authoritative.
 
@@ -1033,6 +1033,7 @@ usage summary; `skills/*/SKILL.md` is authoritative.
 - `aw-pin-behavior`: characterize public behavior and compare pinned baselines
 - `aw-resolve-pr-feedback`: resolve PR review comments
 - `aw-create-worktree`: create isolated git worktrees
+- `aw-brandmark`: develop logos, brand marks and monograms from approved nouns and numbered sketches through monochrome selection, identity systems and delivery
 
 The consolidated `aw-spec` replaces the retired `aw-brainstorm` and
 `aw-create-spec` entrypoints. Exact old slash commands are not universal aliases;
