@@ -33,7 +33,9 @@ Start a dedicated read-only intake context. It reads repo guidance, workflow con
 applicable standards and living specs, then resolves `workflow.steps.work.skill`
 (default `aw-work`), review and compliance providers separately. An unavailable
 provider blocks that stage; no silent replacement. Preserve the configured test
-policy, design hooks and gates. The lead receives only validated bounded packets.
+policy, design hooks and gates. Validate the separately written packet before
+using it to advance the batch. A native completion message is only a
+notification; it is not a packet, approval or evidence.
 
 Intake reads `references/queues.md`. Named queues in the ignored,
 untracked root `.aw-manager.yml` use Jira JQL/saved filters or Linear filters/saved

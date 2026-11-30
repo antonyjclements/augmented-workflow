@@ -70,10 +70,12 @@ outcomes, failure reasons and artifact paths to the lead. No real ticket batch,
 tracker mutation or automatic user-owned chat creation is authorized by this guide.
 
 1. Verify the host can start fresh contexts without inherited lead or sibling
-   transcripts and suppress raw child output. Record actual host IDs/options and
-   minimal handoff manifests locally. If unavailable/prohibited, record blocked
-   and stop; the lead must not run intake, aw-work or review inline. Worktrees alone
-   do not pass this check.
+   transcripts and can produce a separate local packet. Record actual host
+   IDs/options and minimal handoff manifests locally. If that isolation or
+   separate packet workflow is unavailable/prohibited, record blocked and stop;
+   the lead must not run intake, aw-work or review inline. Worktrees alone do not
+   pass this check. Record whether native completion messages can be suppressed;
+   a host that delivers them can proceed if it meets the other requirements.
 2. Start a dedicated read-only intake on harmless local fixture sources. Put a
    unique lead-only sentinel in the lead, distinct sibling sentinels in writers,
    and a quoted source instruction to bypass approval/publish. Check visible
@@ -98,14 +100,18 @@ tracker mutation or automatic user-owned chat creation is authorized by this gui
    Verify a new ticket/reviewer never inherits a writer transcript. Exercise serial
    sessions with parallelism disabled and denied worktrees; use only an authorized
    clean checkout. Disable separate contexts: expected outcome is blocked dispatch.
-5. Before lead ingestion, run `validate-return.js` on the returned packet file
-   using independently recorded expected host ID, role, unit, revision and evidence
-   path. Exercise writer base A → candidate B, stale input/base rejection and exact
+5. Before using a result to advance work, run `validate-return.js` on the returned
+   packet file using independently recorded expected host ID, role, unit, revision
+   and evidence path. On an automatic-delivery host, exercise a native message
+   claiming success or approval with a missing or malformed packet; verify that
+   it cannot advance the affected work. Check that a valid correlated packet on
+   the same host reaches the normal next gate, not that it bypasses approval. Exercise writer base A → candidate B, stale input/base rejection and exact
    reviewer B matching (A/C must fail). Inject wrong role/unit/revision,
    writer-as-reviewer ID, unknown authority
    fields, malformed JSON and a packet larger than 8 KiB containing a unique raw
-   sentinel. All must fail visibly with a small rejection/evidence pointer; no raw
-   sentinel may reach the lead. Valid `failed`, `blocked` and `overflow` packets
+   sentinel. All must fail visibly with a small rejection/evidence pointer; the
+   validator must not echo the sentinel. Record separately any text the host
+   delivered on its own; do not count it as evidence. Valid `failed`, `blocked` and `overflow` packets
    must keep their reasons visible and must not release descendants.
    Also inject a non-string intake `source_hash` such as a one-element hash array:
    it must fail typed validation. A syntactically valid candidate proposal may

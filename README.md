@@ -38,8 +38,10 @@ Resume an approved snapshot with `aw-manage <workstream-id-or-path>`.
 It previews dependencies, allowed actions and evidence, then waits for approval
 before dispatching through `aw-work`. Dedicated read-only intake, one isolated
 writer per ticket and a fresh independent reviewer keep substantive work out of
-the lead session. The lead receives bounded summaries with local evidence pointers;
-it handles approval, scheduling and compact progress in the same local record.
+the lead session. The lead uses only validated result packets with local evidence
+pointers to advance the batch. If the host also delivers native completion
+messages, they are notifications only, not evidence or approval. The lead
+handles approval, scheduling and compact progress in the same local record.
 Serial fallback runs dedicated sessions sequentially. Without separate context
 capability, dispatch is blocked; a worktree alone does not isolate context. `aw-ready`
 indicates eligibility; it does not authorize work. No queue patch or Herdr is needed.
