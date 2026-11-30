@@ -64,3 +64,10 @@
 {"ts":"2026-11-30T02:25:08.397Z","session_id":"6a7589e0-8f0e-465d-a8ce-b8dc82bccaa8","skill":"aw-check-workflow-compliance","source":"skill","workflow_step":"check_workflow_compliance"}
 {"ts":"2026-11-30T02:25:30.793Z","session_id":"6a7589e0-8f0e-465d-a8ce-b8dc82bccaa8","skill":"aw-synthesize-memory","source":"skill"}
 {"ts":"2026-11-30T02:25:30.898Z","session_id":"6a7589e0-8f0e-465d-a8ce-b8dc82bccaa8","skill":"aw-ship","source":"skill","schema_version":2,"event":"stage","mode":"full-pr","invocation_id":"aw-native-completions-590ba90-1796005486","workflow_step":"commit"}
+{"ts":"2026-11-30T17:33:59.208Z","session_id":"572c055e-4cba-4651-b62b-078b6b139370","skill":"aw-ship","source":"skill","schema_version":2,"event":"invocation","mode":"full-pr","invocation_id":"brandmark-ship-20261130","workflow_step":"commit_push_pr"}
+{"ts":"2026-11-30T17:33:59.237Z","session_id":"572c055e-4cba-4651-b62b-078b6b139370","skill":"aw-ship","source":"skill","schema_version":2,"event":"stage","mode":"full-pr","invocation_id":"brandmark-ship-20261130","workflow_step":"commit_push_pr"}
+{"ts":"2026-11-30T17:33:59.262Z","session_id":"572c055e-4cba-4651-b62b-078b6b139370","skill":"aw-review","source":"skill","workflow_step":"review"}
+{"ts":"2026-11-30T17:34:35.824Z","session_id":"572c055e-4cba-4651-b62b-078b6b139370","skill":"aw-synthesize-memory","source":"skill"}
+{"ts":"2026-11-30T17:34:52.679Z","session_id":"572c055e-4cba-4651-b62b-078b6b139370","skill":"aw-ship","source":"skill","schema_version":2,"event":"stage","mode":"full-pr","invocation_id":"brandmark-ship-20261130","workflow_step":"commit"}
+{"ts":"2026-11-30T17:34:52.808Z","session_id":"572c055e-4cba-4651-b62b-078b6b139370","skill":"aw-check-workflow-compliance","source":"skill","workflow_step":"check_workflow_compliance"}
+{"ts":"2026-11-30T17:35:03.917Z","session_id":"572c055e-4cba-4651-b62b-078b6b139370","skill":"aw-ship","source":"skill","schema_version":2,"event":"stage","mode":"full-pr","invocation_id":"brandmark-ship-20261130","workflow_step":"commit"}

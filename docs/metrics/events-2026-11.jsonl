@@ -28,3 +28,6 @@
 {"ts":"2026-11-30T02:25:01.113Z","event":"review","detail":"scoped diff and spec review","source":"aw-gate"}
 {"ts":"2026-11-30T02:25:08.517Z","event":"check_workflow_compliance","detail":null,"source":"aw-gate"}
 {"ts":"2026-11-30T02:25:30.858Z","event":"synthesize","detail":null,"source":"aw-gate"}
+{"ts":"2026-11-30T17:34:35.920Z","event":"synthesize","detail":null,"source":"aw-gate"}
+{"ts":"2026-11-30T17:34:52.773Z","event":"review","detail":"Code and document review of imported skill and installation checks","source":"aw-gate"}
+{"ts":"2026-11-30T17:35:03.885Z","event":"check_workflow_compliance","detail":null,"source":"aw-gate"}
