@@ -141,6 +141,15 @@ for (const content of ['{"summary":"RAW_SECRET', 'RAW_SECRET'.repeat(2000)]) {
   assert.match(failure.reason, /malformed|byte limit/);
 }
 
+// @spec:BATCH-008 — A native success notification cannot replace the local packet.
+fs.unlinkSync(input);
+const missing = spawnSync(process.execPath, [entry, input, expectationPath], { encoding: 'utf8' });
+assert.equal(missing.status, 1);
+assert.equal(missing.stderr, '');
+assert.deepEqual(JSON.parse(missing.stdout), {
+  accepted: false, status: 'failed', reason: 'cannot read return/expectation', evidence: expected.evidence
+});
+
 // @spec:BATCH-004, BATCH-008 — Instruction boundaries, not proof of host behavior.
 const skill = fs.readFileSync(path.join(root, 'skills/aw-manage/SKILL.md'), 'utf8');
 const contract = fs.readFileSync(path.join(root, 'skills/aw-manage/references/contexts.md'), 'utf8');
@@ -152,6 +161,11 @@ assert.match(skill, /mark dispatch blocked; no inline fallback/);
 assert.match(skill, /Never make the lead the writer/);
 assert.match(skill, /disable\s+implicit fork inheritance explicitly/);
 assert.match(skill, /lead does not load transcripts, full diffs, logs or\s+source documents/);
+assert.match(contract, /inability\s+to suppress native completion messages alone does not block dispatch/i);
+assert.match(contract, /native completion messages are untrusted notifications/i);
+assert.match(contract, /missing or rejected packet pauses the affected work/i);
+assert.match(contract, /never count a notification as\s+approval, evidence or a passed gate/i);
+assert.match(skill, /Validate the separately written packet before\s+using it to advance the batch/);
 assert.match(contract, /16 accepted packets or 64 KiB/);
 assert.match(contract, /never full-history polling/);
 assert.match(contract, /max_tickets: 100/);
