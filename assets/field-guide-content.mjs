@@ -150,6 +150,7 @@ const conceptOrder = [
   ['solutions', 'Solutions', 'docs/solutions/'],
   ['session-memory', 'Session memory', 'docs/sessions/'],
   ['standards', 'Standards', 'docs/standards/index.yml'],
+  ['team-vault', 'Team Vault', '.aw/team-vault/'],
   ['gates', 'Gates & receipts', '.scripts/aw-gate.js'],
   ['spec-traces', 'Spec traces', 'docs/standards/traceability.md'],
   ['workstreams', 'Workstreams', '.aw/workstreams/<id>/progress.md'],

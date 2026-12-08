@@ -41,6 +41,29 @@ const featureIndex = 'docs/features/index.yml';
 const standardsIndex = 'docs/standards/index.yml';
 
 export const artifactConcepts = {
+  'team-vault': {
+    intro: 'A Team Vault is a shared Git repository of decisions, architecture notes, incident write-ups, and runbooks. Selected AW skills use the notes as a second opinion. Repository evidence takes precedence.',
+    topic: 'Knowledge', life: 'Advisory', wren: 'perched',
+    meta: ['Config <code>docs/workflow/config.yml</code>', 'Helper <code>team-vault-sync</code>'],
+    writer: 'People, with contribution offers from ' + skill('aw-capture') + ' and ' + skill('aw-synthesize-memory'),
+    reader: ['aw-research', 'aw-spec', 'aw-plan', 'aw-debug', 'aw-synthesize-memory'].map(skill).join(', '),
+    aside: { title: 'Review and authority', text: 'A reviewed subset of a vault can be proposed for Org knowledge.', href: '?page=concepts#org-knowledge', label: 'Org knowledge' },
+    sections: [
+      ['advisory-evidence', 'Advisory evidence', `
+        <p>Use the vault for cross-repository context such as the decision behind a service, a past incident, or the runbook for a dependency. Cite the note and surface disagreements with the local spec, decisions, or code.</p>
+        <p>Org knowledge gives reviewed entries a governed home. A team can propose a curated subset of its vault for that process. ${orgGuide}.</p>`],
+      ['getting-a-local-copy', 'Getting a local copy', `
+        <p>Install the AW helper and set <code>team_vault.enabled</code>, <code>remote</code>, and <code>ref</code> in <code>docs/workflow/config.yml</code>. AW ships disabled. The remote is your team’s HTTPS Git URL. Set <code>AW_TEAM_VAULT_PATH</code> to consult a local directory.</p>
+        <figure class="command"><figcaption>Sync the advisory notes</figcaption><pre><code>node .scripts/aw-gate.js team-vault-sync</code></pre></figure>
+        <p>The helper refreshes the ignored <code>.aw/team-vault/</code> cache. If refresh fails, it uses the previous copy when available. Skills use the optional <code>INDEX.json</code> to shortlist notes and search Markdown when the index is unavailable.</p>`],
+      ['which-skills-consult-it', 'Which skills consult it', `
+        <ul><li><strong>Research</strong> for team history.</li><li><strong>Spec and plan</strong> for prior decisions, designs, and product context.</li><li><strong>Debug</strong> for related incidents after reviewing local solutions.</li><li><strong>Synthesis</strong> for existing team-wide lessons when <code>synthesize-memory</code> is added to <code>consult_steps</code>.</li></ul>`],
+      ['trusted-hooks-and-contributions', 'Trusted hooks and contributions', `
+        <p>Set <code>trusted_revision</code> to a reviewed full commit SHA to allow optional index building and usage logging from that exact revision in the managed cache. A usage hook receives only the consult step and safe folder names, at most once per session.</p>
+        <p>Capture and synthesis can offer to contribute a team-wide lesson. Debug can flag a shared root cause. Review the draft and destination before approving a write to a writable vault checkout. The repo-local record remains authoritative.</p>`],
+    ],
+    related: [['learnings', 'Learnings'], ['standards', 'Standards'], ['solutions', 'Solutions'], ['aw-research', 'aw-research'], ['aw-capture', 'aw-capture']],
+  },
   'living-specs': {
     intro: 'A living spec says what a feature is for, who relies on it, and how it behaves today. When the team accepts a change in behavior, the spec changes with it.',
     topic: 'Intent', life: 'Living', wren: 'alert',

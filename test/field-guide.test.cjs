@@ -124,7 +124,7 @@ test('every concept chapter offers a sourced walkthrough and preserves its secti
     workspaces: ['when-work-spans-repos', 'marking-the-folder', 'checking-with-the-cli', 'how-the-root-is-found', 'a-walk-with-limits', 'what-changes'],
   };
 
-  assert.equal(chapters.length, 14);
+  assert.equal(chapters.length, 15);
   for (const page of chapters) {
     const sections = page.sections.map(([id]) => id);
     const article = page.sections.map(([, , body]) => body).join('');
